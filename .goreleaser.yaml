@@ -47,15 +47,11 @@ homebrew_casks:
     description: ChatGPT Command-Line Interface
     hooks:
       post:
-        install: |
-          if OS.mac?
-           arch = Hardware::CPU.arch
-           binary_name = if arch == :arm64
-             "chatgpt-cli_darwin_arm64"
-            else
-              "chatgpt-cli_darwin_x86_64"
-            end
-            system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{staged_path}/#{binary_name}"]
+        # Clear the macOS quarantine flag on the unsigned binary.
+        # install_steps uses Homebrew's declarative postflight_steps DSL (GoReleaser v2.19+).
+        install_steps: |
+          on_macos do
+            run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .StagedPath }}"]
           end
 
 env_files:
