@@ -51,7 +51,7 @@ var _ = Describe("Root Command", func() {
 		Ω(output).To(ContainSubstring("--help"))
 		Ω(output).To(ContainSubstring("--api-key"))
 		Ω(output).To(ContainSubstring("--config"))
-		Ω(output).To(ContainSubstring("--verbose "))
+		Ω(output).To(ContainSubstring("--verbose"))
 	})
 
 	It("should set up default logger", func() {
